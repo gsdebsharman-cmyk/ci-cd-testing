@@ -47,3 +47,9 @@ jobs:
             whoami
             groups
             ls -l /var/run/docker.sock
+            sudo docker pull ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
+            sudo docker stop spring-boot-app || true
+            sudo docker rm spring-boot-app || true
+            sudo docker ps
+            sudo docker run -d --name spring-boot-app --restart unless-stopped -p 8081:8081 ${{ secrets.DOCKER_USERNAME }}/${{ env.IMAGE_NAME }}:latest
+            sudo docker image prune -f
